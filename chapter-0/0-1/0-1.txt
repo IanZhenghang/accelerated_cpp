@@ -1,0 +1,3 @@
+3(int) +(left-associate) 4(int)
+we get 7(int) as its output
+however ,the statement is followed by a semicolon ,so that the output 7(int) is not used ,  and 7(int) is discarded

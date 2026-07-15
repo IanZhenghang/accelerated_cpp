@@ -1,0 +1,1 @@
+Yes,there are pairs of braces, which means there are valid scopes, and return 0; is not necessary.

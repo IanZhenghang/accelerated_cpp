@@ -1,0 +1,1 @@
+No, there are no braces in the program, which means there is no scope.
