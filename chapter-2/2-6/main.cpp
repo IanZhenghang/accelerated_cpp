@@ -1,0 +1,11 @@
+#include <iostream>
+
+// print 1-10, one line one number
+int main()
+{
+    int i=0;
+    while(i<10){
+        i+=1;
+        std::cout<<i<<std::endl;
+    }
+}
