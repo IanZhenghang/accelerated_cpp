@@ -1,0 +1,2 @@
+// The number less than the median and the number greater than the median should be the same.
+// We don't know the subsequent inputs, and if we drop a number, there's a chance that the following sequence could end up making either the correct median or the wrong median.
