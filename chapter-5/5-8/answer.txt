@@ -1,0 +1,10 @@
+ian@ian-virtual-machine:~/Desktop/Accelerated-C++/chapter-5/5-8$ ./build/main
+请输入第一行：
+a
+请输入第二行：
+1 2
+terminate called after throwing an instance of 'std::length_error'
+  what():  basic_string::_M_create
+Aborted (core dumped)
+
+if s is not cleared in advance, once the length of pics is not the same, "s += string(width1-s.size(),' ');" will have negative result, so the core dumped.

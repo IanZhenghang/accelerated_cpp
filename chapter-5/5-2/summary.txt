@@ -1,0 +1,6 @@
+List:
+1000 data is processed 0.229 ms.
+10000 data is processed 2.525 ms.
+Vector:
+1000 data is processed 11.102 ms.
+10000 data is processed 1138 ms.

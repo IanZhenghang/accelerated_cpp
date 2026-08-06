@@ -1,0 +1,6 @@
+my thought: it should be a empty 1*1 square with * surrounding it;
+real result:
+ian@ian-virtual-machine:~/Desktop/Accelerated-C++/chapter-5/5-7$ ./build/main
+****
+****
+because v is empty, so the function width get 0, so that the loop in frame function won't excute, and the result will only get two border.
