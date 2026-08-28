@@ -1,0 +1,47 @@
+#include "grade.h"
+#include <vector>
+#include <stdexcept>
+#include <algorithm>
+#include "median.h"
+#include "Student_info.h"
+
+using std::vector;
+using std::domain_error;
+using std::remove_copy;
+using std::remove_copy_if;
+using std::remove_if;
+
+double grade(double midterm, double final, double homework)
+{
+    return 0.2*midterm+0.4*final+0.4*homework;
+}
+
+double grade(double midterm, double final, const vector<double>& hw)
+{
+    if(hw.size()==0)
+        throw domain_error("student has done no homework");
+    return grade(midterm, final, median(hw));
+}
+
+double grade(const Student_info& s)
+{
+    return grade(s.midterm, s.final, s.homework);
+}
+
+bool fgrade(const Student_info& s)
+{
+    return grade(s)<60;
+}
+
+bool pgrade(const Student_info& s)
+{
+    return !fgrade(s);
+}
+
+vector<Student_info> extract_fails(vector<Student_info>& students)
+{
+    vector<Student_info> fail;
+    remove_copy_if(students.begin(), students.end(), back_inserter(fail), pgrade);
+    students.erase(remove_if(students.begin(), students.end(), fgrade), students.end());
+    return fail;
+}
