@@ -1,0 +1,153 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <stdexcept>
+#include <numeric>
+
+using std::cout;        using std::vector;
+using std::cin;         using std::string;
+using std::endl;        using std::istream;
+using std::find;        using std::domain_error;
+using std::accumulate;  using std::remove_copy;
+using std::ostream;
+
+struct Student_info {
+    string name;
+    double midterm, final;
+    vector<double> homework;
+};
+
+istream& read_hw(istream& in, vector<double>& hw)
+{
+    if(in){
+        hw.clear();
+        double x;
+        while(in>>x)
+            hw.push_back(x);
+        in.clear();
+    }
+    return in;
+}
+
+istream& read(istream& is, Student_info& s)
+{
+    is>>s.name>>s.midterm>>s.final;
+    read_hw(is, s.homework);
+    return is;
+}
+
+bool did_all_hw(const Student_info& s)
+{
+    return((find(s.homework.begin(), s.homework.end(), 0)==s.homework.end()));
+}
+
+
+double median(vector<double> vec)
+{
+    typedef vector<double>::size_type vec_sz;
+    vec_sz size = vec.size();
+    if(size==0)
+        throw domain_error("median of an empty vector");
+    sort(vec.begin(),vec.end());
+    vec_sz mid = size/2;
+    return size%2==0 ? (vec[mid]+vec[mid-1])/2 :vec[mid];
+}
+
+double grade(double midterm, double final, double homework)
+{
+    return 0.2*midterm+0.4*final+0.4*homework;
+}
+
+double grade(double midterm, double final, const vector<double>& hw)
+{
+    if(hw.size()==0)
+        throw domain_error("student has done no homework");
+    return grade(midterm, final, median(hw));
+}
+
+double grade(const Student_info& s)
+{
+    return grade(s.midterm, s.final, s.homework);
+}
+
+double grade_aux(const Student_info& s)
+{
+    try{
+        return grade(s);
+    }catch(domain_error){
+        return grade(s.midterm, s.final, 0);
+    }
+}
+
+double average(const vector<double>& v)
+{
+    return accumulate(v.begin(), v.end(), 0.0)/v.size();
+}
+
+double average_grade(const Student_info& s)
+{
+    return grade(s.midterm, s.final, average(s.homework));
+}
+
+double optimistic_median(const Student_info& s)
+{
+    vector<double> nonzero;
+    remove_copy(s.homework.begin(), s.homework.end(), back_inserter(nonzero), 0);
+    if(nonzero.empty())
+        return grade(s.midterm, s.final, 0);
+    else 
+        return grade(s.midterm, s.final, median(nonzero));
+}
+
+template<class GradingFunction>
+double analysis_template(const vector<Student_info>& students, GradingFunction& f)
+{
+    vector<double> grades;
+    transform(students.begin(), students.end(), back_inserter(grades), f);
+    return median(grades);
+}
+
+template<class GradingFunction>
+void write_analysis_template(ostream& out, const string& name, GradingFunction& f, const vector<Student_info>& did, const vector<Student_info>& didnt)
+{
+    out<<name<<": median(did) = "<<analysis_template(did, f)<<
+               ", median(didnt) = "<<analysis_template(didnt, f)<<endl;
+}
+
+int main()
+{
+    vector<Student_info> did, didnt;
+    Student_info student;
+
+    while(read(cin, student)){
+        if(did_all_hw(student))
+            did.push_back(student);
+        else
+            didnt.push_back(student);
+    }
+
+    if(did.empty()){
+        cout<<"No Student did all the homework!"<<endl;
+        return 1;
+    }
+    if(didnt.empty()){
+        cout<<"Every student did all the homework!"<<endl;
+        return 1;
+    }
+
+    write_analysis_template(cout, "median", grade_aux, did, didnt);
+    write_analysis_template(cout, "average", average_grade, did, didnt);
+    write_analysis_template(cout, "median of homework turned in", optimistic_median, did, didnt);
+
+    return 0;
+}
+
+// Smith 93 91 47 90 92 73 100 87
+// Carpenter 75 90 87 92 93 60 0 98
+// Brown 45 50 60 55 50 40 45 50
+// Jones 70 55 40 45 50 55 60 50
+// Taylor 30 80 20 25 30 35 40 30
+// Wilson 90 40 30 35 40 45 50 40
+// Miller 65 60 45 50 55 60 65 55
+// Garcia 40 70 20 30 40 50 30 40
