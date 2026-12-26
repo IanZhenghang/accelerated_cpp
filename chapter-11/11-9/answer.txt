@@ -1,0 +1,4 @@
+doubling the capacity reduce the frequency of memory allocation and element copying, increasing the 
+capacity by one requires copying all existing elements on vevery insertion, therefore, doubling reduces
+the total time complexity from O(n^2) to O(n), making the amortized cost of push_back O(1),the 
+experimental results confirm this prediction.

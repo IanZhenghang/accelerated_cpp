@@ -1,0 +1,2 @@
+because all the data memeber in class Student_info have appropriate copy, assignment and destruct
+segmentics,so the default synthesized operations are sufficient enough to cope with these operations.

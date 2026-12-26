@@ -1,0 +1,4 @@
+Because we defined another constructor that calls read to initialize a Student_info object from 
+an input stream, the compiler would not synthesize a default constructor for us. 
+We also needed to ensure that midterm and final were initialized to zero when an object was 
+default-constructed.

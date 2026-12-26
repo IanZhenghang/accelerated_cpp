@@ -1,0 +1,3 @@
+The synthesized destructor calls the destructors of two members, homework and n, in reverse order of 
+their declaration. The other two members, midterm and final, are of built-in type double and require 
+no destructor calls. all member that is not a class type will call a destructor when necessary.

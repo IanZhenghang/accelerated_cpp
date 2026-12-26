@@ -1,0 +1,2 @@
+The synthesized assignment operator assigns each member of the right-hand object to the corresponding
+member of the left-hand object and returns a reference to the left-hand object.
